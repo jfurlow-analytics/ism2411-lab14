@@ -66,3 +66,21 @@ df["quantity_sold"] = df["quantity_sold"].astype(int)
 df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
 print("Data types after conversion:")
 print(df.dtypes)
+
+# Exercise 5: Remove exact duplicates so each sale is counted once
+print("\nExact duplicate rows:", df.duplicated().sum())
+df = df.drop_duplicates()
+print("Shape after removing duplicates:", df.shape)
+
+# Exercise 6: Inspect statistics and remove placeholder quantities
+print("\nSummary before removing placeholder quantities:")
+print(df.describe())
+# The $59,994 maximum order revenue comes from 9,999 units at $6 each.
+# A data-entry placeholder inflated the quantity and revenue for that order.
+# The minimum revenue of -$3,268 is consistent with a large customer refund.
+# Returns stay in the data because refunds reduce the business's net revenue.
+# Remove the 9,999-unit rows because the actual quantity sold is unknown.
+placeholder_rows = df["quantity_sold"].eq(placeholder_quantity)
+print("Rows dropped for placeholder quantities:", placeholder_rows.sum())
+df = df.loc[~placeholder_rows]
+print("Final shape:", df.shape)
