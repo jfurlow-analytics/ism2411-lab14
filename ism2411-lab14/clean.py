@@ -84,3 +84,10 @@ placeholder_rows = df["quantity_sold"].eq(placeholder_quantity)
 print("Rows dropped for placeholder quantities:", placeholder_rows.sum())
 df = df.loc[~placeholder_rows]
 print("Final shape:", df.shape)
+
+# Exercise 7: Export and compare inferred types with explicitly parsed dates
+df.to_csv("data/clean_sales.csv", index=False)
+print("\nReloading the CSV with default type inference:")
+pd.read_csv("data/clean_sales.csv").info()
+print("\nReloading with order_date parsed as datetime:")
+pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"]).info()
